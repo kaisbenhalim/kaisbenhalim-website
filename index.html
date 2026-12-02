@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#55336a">
+<meta name="description" content="A very determined turtle, walking in place.">
+<title>Kais Ben Halim</title>
+<style>
+  :root { color-scheme: dark; background: #55336a; }
+  body { margin: 0; }
+  main {
+    position: relative;
+    min-height: 100vh;
+    min-height: 100svh;
+    background: radial-gradient(ellipse at 45% 60%, #6a437f, #48295d 90%);
+    overflow: hidden;
+  }
+  svg {
+    position: absolute;
+    width: clamp(138px, 21vw, 245px);
+    height: auto;
+    left: 39%;
+    top: 66.67%;
+    transform: translate(-50%, -76%);
+    overflow: visible;
+  }
+  .step { animation: step 2s ease-in-out infinite; }
+  .opposite { animation-delay: -1s; }
+  .body { animation: bob 2s ease-in-out infinite; }
+  .eye { transform-origin: 221px 60px; animation: blink 6.7s infinite; }
+  @keyframes step {
+    0%, 100% { transform: translateX(-6px) rotate(14deg); }
+    26% { transform: translate(0, -8px) rotate(0deg); }
+    50% { transform: translateX(6px) rotate(-14deg); }
+  }
+  @keyframes bob {
+    0%, 50%, 100% { transform: translateY(0); }
+    25%, 75% { transform: translateY(-2.5px); }
+  }
+  @keyframes blink {
+    0%, 45%, 49%, 100% { transform: scaleY(1); }
+    47% { transform: scaleY(.12); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step, .body, .eye { animation: none; }
+  }
+</style>
+<main>
+  <svg viewBox="0 0 250 150" role="img" aria-labelledby="turtle-title">
+    <title id="turtle-title">A little green turtle walking in place</title>
+    <defs>
+      <linearGradient id="shell" x1="0%" y1="0%" x2="15%" y2="100%" gradientUnits="objectBoundingBox">
+        <stop stop-color="#b7c86e"/>
+        <stop offset="1" stop-color="#718a51"/>
+      </linearGradient>
+      <path id="foot" d="M-9 -3 Q-13 8 -12 19 Q-11 25 -4 25 H5 Q11 24 9 19 L5 15 11 1Z"/>
+    </defs>
+    <ellipse cx="124" cy="119" rx="96" ry="9" fill="#382344" opacity=".34"/>
+    <g fill="#597461" stroke="#354d46" stroke-width="3" stroke-linejoin="round">
+      <g transform="translate(77 88)"><g class="step"><use href="#foot"/></g></g>
+      <g transform="translate(170 87)"><g class="step opposite"><use href="#foot"/></g></g>
+    </g>
+    <g class="body" stroke="#354d46" stroke-width="3" stroke-linejoin="round">
+      <path fill="#89a87b" d="M53 84 Q37 93 22 83 Q28 98 53 96Z"/>
+      <path fill="#9bb98a" d="M167 78 Q184 75 189 58 Q196 40 215 42 Q234 43 237 60 Q241 77 223 80 Q216 81 211 78 Q201 99 173 99Z"/>
+      <path fill="#d6b878" d="M42 80 Q110 70 181 83 Q181 103 155 104 H71 Q47 102 42 80Z"/>
+      <path fill="url(#shell)" d="M39 81 C43 43 72 21 110 21 C147 21 173 43 184 81 Q115 96 39 81Z"/>
+      <path d="M71 85 L80 55 109 42 138 55 150 86 M80 55 59 46 M138 55 160 44 M109 42 V22" fill="none" stroke="#566e47" stroke-width="2.5"/>
+      <path d="M54 74 Q62 50 87 38" fill="none" stroke="#e5e3a1" stroke-width="3" stroke-linecap="round" opacity=".55"/>
+      <path d="M226 70 Q230 72 234 68" fill="none" stroke-width="2" stroke-linecap="round"/>
+      <g class="eye" stroke="none">
+        <ellipse cx="221" cy="60" rx="3.3" ry="4.4" fill="#263934"/>
+        <circle cx="222" cy="58.7" r="1" fill="#fff3d4"/>
+      </g>
+    </g>
+    <g fill="#9bb98a" stroke="#354d46" stroke-width="3" stroke-linejoin="round">
+      <g transform="translate(63 90)"><g class="step opposite"><use href="#foot"/></g></g>
+      <g transform="translate(156 90)"><g class="step"><use href="#foot"/></g></g>
+    </g>
+  </svg>
+</main>
+</html>
