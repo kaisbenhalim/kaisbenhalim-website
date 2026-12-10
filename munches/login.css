@@ -1,0 +1,10 @@
+#munches-login {display:none}
+.munches-locked > header,.munches-locked > main,.munches-locked > dialog {display:none}
+body.munches-locked {display:block;height:auto}
+.munches-locked #munches-login {display:grid;place-items:center;min-height:95svh;padding:24px}
+#munches-login form {width:min(100%,340px);display:grid;gap:12px}
+#munches-login h1 {font:500 48px/1 Georgia,serif;letter-spacing:-.055em;margin:0}
+#munches-login p {margin:0 0 14px;color:var(--muted)}
+#munches-login input:not([hidden]),#munches-login button {padding:13px;border-radius:8px;font:inherit;border:1px solid var(--line)}
+#munches-login button {background:var(--red);color:white;font-weight:600}
+#munches-login small {color:var(--muted)}

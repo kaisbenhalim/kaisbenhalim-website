@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data: https://tile.openstreetmap.org; connect-src 'self' https://munches-api.kaisbenhalim.com https://kais-munches.vercel.app; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7"><title>Munches</title>
+<link rel="stylesheet" href="vendor/leaflet.css"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="library.css">
+<link rel="stylesheet" href="login.css"></head>
+<body class="munches-locked">
+<section id="munches-login" aria-labelledby="login-title">
+  <form>
+    <h1 id="login-title">Munches</h1>
+    <p>Sign in to your personal places guide.</p>
+    <label for="munches-password">Password</label>
+    <input name="username" type="text" value="Kais" autocomplete="username" hidden>
+    <input id="munches-password" name="password" type="password" autocomplete="current-password" required>
+    <button type="submit">Sign in</button>
+    <small>This browser stays signed in for 180 days.</small>
+    <p role="status" aria-live="polite"></p>
+  </form>
+</section>
+
+<header><div class="brand"><span class="seal" lang="zh">食</span><div><h1>Munches</h1><div id="map-summary" class="secondary">Loading your places…</div></div></div><button id="add" type="button" class="action">＋ Capture</button></header>
+<main>
+<section class="atlas" aria-label="Map of saved places">
+<div id="map" aria-label="Interactive street map"></div>
+<div class="map-bar"><label class="city-label"><span class="sr">Map city</span><select id="city" aria-label="Map city"></select></label><button id="locate" class="locate"><span aria-hidden="true">◎</span> <span id="locate-label">Use my location</span></button></div>
+<div id="location-status" class="map-status" role="status" hidden></div>
+<div id="basemap-status" class="tile-status" hidden>Street tiles unavailable · Saved pins still work</div>
+</section>
+<aside aria-label="Your guide">
+<div class="browse" id="browse">
+<div class="section-head"><h2>Your places</h2><span id="count" class="secondary"></span></div>
+<div class="searchbox"><span aria-hidden="true">⌕</span><input type="search" id="search" placeholder="Find a place, person, dish or list" aria-label="Find a place, person, dish or list"></div>
+<div class="filters" role="group" aria-label="Filter places">
+<button data-filter="all" class="selected" aria-pressed="true">All</button>
+<button data-filter="shared" aria-pressed="false">Multiple recs</button>
+<button data-filter="faves" aria-pressed="false">My favourites</button>
+<button data-filter="been" aria-pressed="false">Visited</button>
+<button data-filter="google" aria-pressed="false">Google lists</button>
+<button data-filter="saved" aria-pressed="false">Amap stars</button>
+<button data-filter="pinned" aria-pressed="false">On map</button>
+</div></div>
+<div id="list" class="list"></div><article id="detail" hidden></article>
+<div id="library-status" role="status" hidden></div>
+<footer><nav aria-label="Library tools"><button id="inbox" type="button">Inbox</button><button id="visits" type="button">Visits</button><button id="import" type="button">Import lists</button><details class="guide-menu"><summary>More</summary><div><a href="https://github.com/kaisbenhalim/shanghai-food-recs#readme" target="_blank" rel="noopener">GitHub guide</a><button type="button" id="munches-logout">Sign out on this device</button><button id="refresh" type="button">Load updated guide</button></div></details></nav><input type="file" accept=".json,application/json" id="file" hidden></footer>
+</aside>
+</main><script defer src="vendor/leaflet.js"></script><script defer src="takeout.js"></script><script defer src="library.js"></script><script defer src="session.js"></script><script defer src="map.js"></script>
+</body></html>
